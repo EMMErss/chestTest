@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baule Interattivo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffffff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .chest {
+            position: relative;
+            width: 240px;
+            height: 170px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease;
+        }
+
+            .chest:active {
+                transform: scale(0.97);
+            }
+
+        /* Coperchio */
+        .lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            background-color: #000000;
+            border-radius: 35px 35px 4px 4px;
+            transform-origin: left bottom;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+        }
+
+            /* Serratura sul coperchio */
+            .lid::after {
+                content: '';
+                position: absolute;
+                bottom: -8px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 28px;
+                height: 22px;
+                background-color: #000000;
+                border: 3px solid #ffffff;
+                border-radius: 4px;
+            }
+
+            /* Buco della serratura */
+            .lid::before {
+                content: '';
+                position: absolute;
+                bottom: -1px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 6px;
+                height: 8px;
+                background-color: #ffffff;
+                border-radius: 50%;
+                z-index: 3;
+            }
+
+        /* Base del baule */
+        .base {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 109px;
+            background-color: #000000;
+            border-radius: 4px 4px 12px 12px;
+            z-index: 1;
+        }
+
+            /* Dettaglio fascette verticali stilizzate */
+            .base::before,
+            .base::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                width: 4px;
+                height: 100%;
+                background-color: #ffffff;
+            }
+
+            .base::before {
+                left: 35px;
+            }
+
+            .base::after {
+                right: 35px;
+            }
+        /* Frutto stilizzato (mela) */
+        .fruit {
+            position: absolute;
+            top: 55px;
+            left: 50%;
+            width: 44px;
+            height: 40px;
+            transform: translateX(-50%) scale(0.4);
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+
+        .apple-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+        }
+
+            /* Riflesso bianco sul frutto */
+            .apple-body::before {
+                content: '';
+                position: absolute;
+                top: 8px;
+                left: 8px;
+                width: 5px;
+                height: 12px;
+                background-color: #ffffff;
+                border-radius: 50%;
+                transform: rotate(22deg);
+            }
+
+        /* Picciolo */
+        .apple-stem {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            width: 4px;
+            height: 12px;
+            background-color: #000000;
+            border-radius: 3px;
+            transform: translateX(-50%) rotate(12deg);
+        }
+
+        /* Foglia */
+        .apple-leaf {
+            position: absolute;
+            top: -10px;
+            left: 53%;
+            width: 14px;
+            height: 8px;
+            background-color: #000000;
+            border-radius: 14px 0 14px 0;
+            transform: rotate(-18deg);
+        }
+
+        /* Animazione uscita frutto all'apertura */
+        .chest.open .fruit {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-85px) scale(1);
+            transition-delay: 0.1s;
+        }
+        /* Secondo frutto: pera stilizzata */
+        .pear {
+            position: absolute;
+            top: 52px;
+            left: 63%;
+            width: 36px;
+            height: 46px;
+            transform: translateX(-50%) scale(0.4);
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+
+        .pear-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            /* Parte superiore stretta e base larga tipica della pera */
+            border-radius: 50% 50% 52% 52% / 28% 28% 72% 72%;
+            clip-path: polygon(26% 0%, 74% 0%, 100% 62%, 88% 100%, 12% 100%, 0% 62%);
+        }
+
+            /* Riflesso bianco sulla pera */
+            .pear-body::before {
+                content: '';
+                position: absolute;
+                top: 16px;
+                left: 8px;
+                width: 4px;
+                height: 13px;
+                background-color: #ffffff;
+                border-radius: 50%;
+                transform: rotate(10deg);
+            }
+
+        /* Picciolo della pera */
+        .pear-stem {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            width: 3.5px;
+            height: 11px;
+            background-color: #000000;
+            border-radius: 3px;
+            transform: translateX(-50%) rotate(-12deg);
+        }
+
+        /* Animazione uscita pera all'apertura */
+        .chest.open .pear {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-78px) rotate(12deg) scale(1);
+            transition-delay: 0.18s;
+        }
+
+        /* Stato aperto */
+        .chest.open .lid {
+            transform: rotate(-38deg) translate(-5px, -5px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chest" id="chest" title="Clicca per aprire/chiudere">
+        <div class="lid"></div>
+        <div class="fruit">
+            <div class="apple-stem"></div>
+            <div class="apple-leaf"></div>
+            <div class="apple-body"></div>
+        </div>
+        <div class="pear">
+            <div class="pear-stem"></div>
+            <div class="pear-body"></div>
+        </div>
+        <div class="base"></div>
+    </div>
+
+    <script>
+    const chest = document.getElementById('chest');
+    chest.addEventListener('click', () => {
+      chest.classList.toggle('open');
+    });
+    </script>
+
+</body>
+</html>
